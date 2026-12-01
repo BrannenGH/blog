@@ -1,128 +1,137 @@
+import type { CSSProperties, ReactNode } from "react";
 import type { Metadata } from "next";
 import { PageShell } from "@/components/PageShell";
 import { SectionLabel } from "@/components/SectionLabel";
-import { WovenIcon } from "@/components/WovenIcon";
-import { designPage as d, palette } from "@/content/design";
+import { colourRoles, colourways, principles } from "@/content/design";
 import { pageMetadata } from "@/lib/metadata";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = pageMetadata({
   path: "/design",
   title: "App design",
-  description: "Verdure, the design language behind Brannen Hall’s apps and this site: palette, type, materials and icons.",
+  description: "Selvedge, the design language behind Brannen Hall’s apps and website. Cloth, fine edges and quiet accents, in Verdure, Ironwood and Prairie Skink.",
 });
+
+function DesignSection({ id, label, children }: { id: string; label: string; children: ReactNode }) {
+  return (
+    <section className={styles.section} aria-labelledby={id}>
+      <SectionLabel as="h2" tone="muted" id={id}>{label}</SectionLabel>
+      <div className={styles.sectionBody}>{children}</div>
+    </section>
+  );
+}
+
+function clothStyle(id: (typeof colourways)[number]["id"]): CSSProperties {
+  const values = Object.fromEntries(colourRoles.map((role) => [role.name, role[id][1]]));
+  return { "--cloth": values["Emblem cloth"], "--subject": values.Subject, "--hardware": values.Hardware } as CSSProperties;
+}
+
+function SwatchBook() {
+  const sampleRoles = colourRoles.filter(({ name }) => ["Ground", "Emblem cloth", "Subject", "Hardware", "Lining", "On state"].includes(name));
+
+  return (
+    <div className={styles.swatchBook}>
+      {colourways.map(({ id, name, description, finish }) => {
+        return (
+          <figure className={styles.swatchCard} key={id}>
+            <div
+              className={`${styles.cloth} ${styles[id]}`}
+              style={clothStyle(id)}
+              role="img"
+              aria-label={`Hophornbeam leaf emblem in ${name}`}
+            >
+              <span className={styles.badge}><span className={styles.leaf} /></span>
+            </div>
+            <figcaption className={styles.caption}>
+              <h3>{name}</h3>
+              <p className={styles.smallLabel}>{description}</p>
+              <div className={styles.chips} aria-hidden="true">
+                {sampleRoles.map((role) => <span key={role.name} style={{ background: role[id][1] }} />)}
+              </div>
+              <p>{finish}</p>
+            </figcaption>
+          </figure>
+        );
+      })}
+    </div>
+  );
+}
 
 export default function DesignPage() {
   return (
     <PageShell current="/design" footer={["Brannen Hall"]}>
-      <header className={styles.intro}>
-        <SectionLabel>{d.eyebrow}</SectionLabel>
-        <h1 className={styles.title}>
-          {d.title.map((line) => (
-            <span key={line}>{line}</span>
+      <section className={styles.intro} aria-labelledby="language">
+        <div className={styles.introCopy}>
+          <SectionLabel tone="muted">00 / The language</SectionLabel>
+          <h1 id="language" className={styles.title}>Selvedge</h1>
+          <p className={styles.lead}>Cloth, fine edges and hardware.</p>
+        </div>
+        <dl className={styles.principles}>
+          {principles.map(([name, detail]) => (
+            <div key={name}><dt>{name}</dt><dd>{detail}</dd></div>
           ))}
-        </h1>
-        <p className={styles.lead}>{d.intro}</p>
-      </header>
-
-      <section className={styles.palette} aria-labelledby="palette-heading">
-        <SectionLabel as="h2" id="palette-heading">
-          {d.paletteLabel}
-        </SectionLabel>
-        <ul className={styles.swatches}>
-          {palette.map((swatch) => (
-            <li key={swatch.name}>
-              <span className={styles.swatch} style={{ background: `var(${swatch.token})` }} />
-              <p className={styles.swatchName}>{swatch.name}</p>
-              <p className={styles.swatchRole}>
-                {swatch.hex} &nbsp;/&nbsp; {swatch.role}
-              </p>
-            </li>
-          ))}
-        </ul>
+        </dl>
       </section>
 
-      <section className={`${styles.section} ${styles.type}`} aria-labelledby="type-heading">
-        <div>
-          <SectionLabel as="h2" id="type-heading">
-            {d.type.label}
-          </SectionLabel>
-          <p className={styles.specimen}>{d.type.specimen}</p>
-          <ul className={styles.fonts}>
-            {d.type.fonts.map((font) => (
-              <li key={font}>{font}</li>
-            ))}
-          </ul>
+      <DesignSection id="material" label="01 / Material">
+        <h3 className={styles.headline}>A finished edge.</h3>
+        <p>Let pinstripe, twill or tapestry show lightly in cloth samples and emblems. Give working text a flat, quiet surface. A rounded badge with a hairline inset frames one subject, like piping around a panel.</p>
+        <div className={styles.samples}>
+          <figure><div className={`${styles.materialSample} ${styles.pinstripe}`} aria-hidden="true" /><figcaption>Pinstripe / Hairline inset</figcaption></figure>
+          <figure><div className={`${styles.materialSample} ${styles.twill}`} aria-hidden="true" /><figcaption>Twill / Piped edge</figcaption></figure>
         </div>
-        <figure className={styles.material}>
-          {/* eslint-disable-next-line @next/next/no-img-element -- decorative SVG, nothing to optimise */}
-          <img src="/art/verdure-panel.svg" alt="" width={454} height={251} />
-          <figcaption className={styles.materialLabel}>{d.type.materialLabel}</figcaption>
+      </DesignSection>
+
+      <DesignSection id="accents" label="02 / Accents">
+        <div className={styles.pair}>
+          <div className={styles.hardwareDetail}><h3 className={styles.headline}>Hardware</h3><p>Gold, silver or pewter on a rule, an inset edge or an on-state indicator.</p></div>
+          <div className={styles.liningDetail}><h3 className={styles.headline}>Lining</h3><p>A warm color marks links, focus, selection and emphasis. Keep both accents to small details and leave broad surfaces quiet.</p></div>
+        </div>
+      </DesignSection>
+
+      <DesignSection id="type" label="03 / Type">
+        <div className={styles.pair}>
+          <div><p className={styles.wordmark}>Selvedge</p><p>Playfair Display for editorial headings and widely tracked capitals in wordmarks.</p></div>
+          <div><p className={styles.typeLabel}>Notes on cloth</p><p>Inter for text and controls. Set small labels in widely tracked capitals and a muted tone. Native apps use the system font.</p></div>
+        </div>
+      </DesignSection>
+
+      <DesignSection id="emblems" label="04 / Emblems">
+        <h3 className={styles.headline}>One subject in a frame.</h3>
+        <p>Draw subjects as woven or engraved forms. Favor vectors, clear silhouettes and two to four muted colors. Keep forms stylized and finely drawn.</p>
+        <figure className={styles.lockup}>
+          {/* eslint-disable-next-line @next/next/no-img-element -- outlined vector artwork */}
+          <img src="/art/selvedge/ironwood-lockup-outlined.svg" alt="Ironwood household lockup with a silver hophornbeam leaf" width={760} height={256} />
+          <figcaption>Ironwood / Outlined household lockup</figcaption>
         </figure>
-        <div className={styles.principle}>
-          {d.type.principle.map((line) => (
-            <p key={line}>{line}</p>
-          ))}
-        </div>
-      </section>
+        <p>Draw at 48 px, expand to 128, 256 and 512 px, and simplify at 16, 22 and 32 px. Use system symbolic icons in toolbars.</p>
+      </DesignSection>
 
-      <section className={styles.section} aria-labelledby="native-heading">
-        <SectionLabel>{d.native.label}</SectionLabel>
-        <h2 id="native-heading" className={styles.headline}>
-          {d.native.headline}
-        </h2>
-        <p className={styles.rationale}>{d.native.rationale}</p>
-        <div className={styles.guidance}>
-          {d.native.guidance.map((item) => (
-            <div key={item.heading}>
-              <h3 className={styles.guidanceHeading}>{item.heading}</h3>
-              <p>{item.body}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className={styles.section} aria-labelledby="icons-heading">
-        <SectionLabel as="h2" id="icons-heading">
-          {d.icons.label}
-        </SectionLabel>
-        <div className={styles.icons}>
-          <div className={styles.iconRow}>
-            <WovenIcon icon="abacus" />
-            <WovenIcon icon="leaf" />
-            <WovenIcon icon="pages" />
-          </div>
-          <ul className={styles.iconRules}>
-            {d.icons.rules.map((rule) => (
-              <li key={rule}>{rule}</li>
+      <DesignSection id="colourways" label="05 / Colorways">
+        <h3 className={styles.headline}>The same emblem in three cloths.</h3>
+        <SwatchBook />
+        <table className={styles.roles}>
+          <caption>Color roles</caption>
+          <thead><tr><th scope="col">Role</th>{colourways.map(({ name }) => <th scope="col" key={name}>{name}</th>)}</tr></thead>
+          <tbody>
+            {colourRoles.map((role) => (
+              <tr key={role.name}>
+                <th scope="row">{role.name}<span className={styles.rolePurpose}>{role.purpose}</span></th>
+                {colourways.map(({ id }) => {
+                  const [name, hex] = role[id];
+                  return <td key={id}><span className={styles.roleChip} style={{ background: hex }} />{name}<small>{hex}</small></td>;
+                })}
+              </tr>
             ))}
-          </ul>
-        </div>
-      </section>
+          </tbody>
+        </table>
+      </DesignSection>
 
-      <section className={styles.section} aria-labelledby="build-heading">
-        <SectionLabel as="h2" id="build-heading">
-          {d.build.label}
-        </SectionLabel>
-        <div className={styles.build}>
-          {d.build.notes.map((note) => (
-            <p key={note}>{note}</p>
-          ))}
-        </div>
-        <p className={styles.ink}>{d.build.ink}</p>
-        <div className={styles.references}>
-          <SectionLabel as="h2">{d.references.label}</SectionLabel>
-          <ul>
-            {d.references.links.map((link) => (
-              <li key={link.href}>
-                <a href={link.href} rel="noopener">
-                  {link.label} <span aria-hidden="true">↗</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      <DesignSection id="native" label="06 / Native by default & accessibility">
+        <h3 className={styles.headline}>The platform sets the expression.</h3>
+        <p>Follow the platform’s window chrome, menus, shortcuts and light or dark appearance. On KDE, use Kirigami and Qt Quick Controls with system fonts and familiar actions. Attempt to integrate with the system as much as possible.</p>
+        <p>Make keyboard access complete, keep focus rings visible and label unfamiliar icons.</p>
+      </DesignSection>
     </PageShell>
   );
 }

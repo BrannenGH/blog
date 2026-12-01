@@ -26,14 +26,18 @@
   color: var(--ink);
 }
 
+.link[aria-current="page"] {
+  font-weight: 600;
+}
+
 .link[aria-current="page"]::after {
   content: "";
   position: absolute;
   left: 0;
   right: -8px;
   bottom: -7px;
-  height: 2px;
-  background: var(--madder);
+  height: 1px;
+  background: var(--gold);
 }
 
 .link:hover {

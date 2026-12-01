@@ -94,25 +94,23 @@ describe("projects page", () => {
 });
 
 describe("design page", () => {
-  it("lists the palette with names, hex values and roles", () => {
+  it("compares all colourways using the same roles and emblem", () => {
     render(<DesignPage />);
-    const palette = screen.getByRole("heading", { name: "01 / The palette" }).closest("section")!;
-    expect(within(palette).getAllByRole("listitem").map((item) => item.textContent?.replace(/\s+/g, " "))).toEqual([
-      "Parchment#F2EDDF / Background",
-      "Forest#304E41 / Brand forest",
-      "Sage#A7B298 / Illustration",
-      "Madder#8A5149 / Links / emphasis",
-      "Antique gold#AD915B / Stitch / detail",
-      "Slate blue#536C73 / Secondary art",
+    const table = screen.getByRole("table", { name: "Color roles" });
+    expect(within(table).getAllByRole("columnheader").map((heading) => heading.textContent)).toEqual([
+      "Role", "Ironwood", "Verdure", "Prairie Skink",
     ]);
+    const lining = within(table).getByRole("rowheader", { name: /^Lining on light/ }).closest("tr")!;
+    expect(within(lining).getAllByRole("cell").map((cell) => cell.textContent)).toEqual([
+      "Deep rose#A85D51", "Madder#8A5149", "Fired clay#9D4332",
+    ]);
+    expect(screen.getAllByRole("img", { name: /^Hophornbeam leaf emblem in/ })).toHaveLength(3);
   });
 
-  it("links the design references", () => {
+  it("ends with the native accessibility section", () => {
     render(<DesignPage />);
-    expect(screen.getByRole("link", { name: "KDE HIG" })).toHaveAttribute("href", "https://develop.kde.org/hig/");
-    expect(screen.getByRole("link", { name: "Kirigami theme guidance" })).toHaveAttribute(
-      "href",
-      "https://develop.kde.org/docs/getting-started/kirigami/style-colors/",
+    expect(screen.getAllByRole("heading", { level: 2 }).at(-1)).toHaveTextContent(
+      "06 / Native by default & accessibility",
     );
   });
 });

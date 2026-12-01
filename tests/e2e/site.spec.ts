@@ -6,7 +6,7 @@ const pages = [
   {
     path: "/design",
     title: "App design — Brannen Hall",
-    h1: "Craft in the details.Comfort in the familiar.",
+    h1: "Selvedge",
     nav: "App design",
   },
   { path: "/about", title: "About Me — Brannen Hall", h1: "A builder, groundedin experience.", nav: "About Me" },

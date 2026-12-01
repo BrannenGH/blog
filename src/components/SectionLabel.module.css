@@ -22,3 +22,8 @@
     font-size: 11px;
   }
 }
+
+.muted {
+  color: var(--ink-muted);
+  letter-spacing: 0.13em;
+}
