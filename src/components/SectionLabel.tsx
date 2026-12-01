@@ -8,7 +8,7 @@ export function SectionLabel({
   children,
 }: {
   as?: "p" | "h2";
-  tone?: "madder" | "ink" | "parchment";
+  tone?: "madder" | "ink" | "parchment" | "muted";
   id?: string;
   children: ReactNode;
 }) {

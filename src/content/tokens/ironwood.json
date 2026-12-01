@@ -1,0 +1,52 @@
+{
+  "name": "Ironwood",
+  "tagline": "Rosa & Her Loyal Subjects",
+  "color": {
+    "graphite": "#26292D",
+    "iron": "#3A3F45",
+    "grain": "#2E3237",
+    "pewter": "#8E959B",
+    "silver": "#C9CDD1",
+    "platinum": "#ECEDEE",
+    "ink": "#1E2124",
+    "gold": "#AD915B",
+    "sand": "#D8B48A",
+    "rose": "#C97B6E",
+    "roseDeep": "#A85D51",
+    "success": "#7FA38A",
+    "warning": "#C9A25E",
+    "error": "#C97B6E"
+  },
+  "gradient": {
+    "silver": "linear-gradient(135deg, #ECEDEE 0%, #C9CDD1 55%, #8E959B 100%)"
+  },
+  "font": {
+    "display": "\"Playfair Display\", Georgia, serif",
+    "ui": "Inter, system-ui, sans-serif"
+  },
+  "radius": { "sm": "6px", "md": "12px", "lg": "20px" },
+  "modes": {
+    "dark": {
+      "background": "#1E2124",
+      "surface": "#26292D",
+      "surfaceRaised": "#2E3237",
+      "border": "#3A3F45",
+      "text": "#ECEDEE",
+      "textMuted": "#8E959B",
+      "primary": "#C9CDD1",
+      "onPrimary": "#1E2124",
+      "accent": "#C97B6E"
+    },
+    "light": {
+      "background": "#ECEDEE",
+      "surface": "#FFFFFF",
+      "surfaceRaised": "#F6F6F7",
+      "border": "#C9CDD1",
+      "text": "#1E2124",
+      "textMuted": "#5C6268",
+      "primary": "#3A3F45",
+      "onPrimary": "#ECEDEE",
+      "accent": "#A85D51"
+    }
+  }
+}

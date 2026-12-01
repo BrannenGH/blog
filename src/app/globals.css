@@ -1,5 +1,5 @@
 :root {
-  /* Verdure palette */
+  /* Selvedge / Verdure website colorway */
   --parchment: #f2eddf;
   --forest: #304e41;
   --sage: #a7b298;
@@ -94,6 +94,11 @@ a {
 a:hover {
   text-decoration: underline;
   text-underline-offset: 0.2em;
+}
+
+::selection {
+  background: var(--madder);
+  color: var(--linen);
 }
 
 :focus-visible {

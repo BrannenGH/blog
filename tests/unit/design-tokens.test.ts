@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import { palette, primaryInk } from "@/content/design";
+import { colourRoles } from "@/content/design";
 
 const css = readFileSync(resolve(process.cwd(), "src/app/globals.css"), "utf8");
 
@@ -10,7 +10,7 @@ function tokenValue(token: string): string | undefined {
 }
 
 describe("design tokens", () => {
-  it.each([...palette, { name: "Primary ink", ...primaryInk }])(
+  it.each(colourRoles.map(({ name, verdure: [, hex, token] }) => ({ name, hex, token })))(
     "$name on the design page is the colour the site uses",
     ({ hex, token }) => {
       expect(tokenValue(token)).toBe(hex);
